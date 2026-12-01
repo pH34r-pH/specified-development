@@ -18,7 +18,7 @@
     },
     {
       "path": ".github/workflows/foundation.yml",
-      "sha256": "e48aa9bb8f9d19f86c05e2b4c02df6d2af6d36be14c6feea73de40d4f6c5ec59"
+      "sha256": "fa07fde9fe9506f18372a78fefe4ce031a3b018cfa5b44d0e40d766740a4fc6d"
     },
     {
       "path": ".github/workflows/repository-governance.yml",
@@ -90,7 +90,7 @@
     },
     {
       "path": "build/directory-specs/plan.md",
-      "sha256": "59e4aa33109d10647d0a8b8b8814d83734696bd0a6f477c1c2367aa5554b4970"
+      "sha256": "2a00a77d2767964d30e09a1115ccf8d9ee1c8c22630fef231645ee1eadee3f1e"
     },
     {
       "path": "build/directory-specs/tasks.md",
@@ -102,7 +102,7 @@
     },
     {
       "path": "build/distribution/plan.md",
-      "sha256": "400f65b52e13ddc555a8bdf9d66b0588f556492b65c096ba81458091d6ec3202"
+      "sha256": "34889c02692d8e7e6eb1b97eb7932e5e396ad67241d367fb0ce01538384c9a5d"
     },
     {
       "path": "build/distribution/tasks.md",
@@ -566,7 +566,7 @@
     },
     {
       "path": "tests/test_kit.py",
-      "sha256": "971541ee1aeca3f8bc95ed7dcc093637f3bad7778a7e0d9a0d433292388c2eb8"
+      "sha256": "5557f2831e4a1f64aefb6a037ebac9e85e26ebdd90037e130efcb9ec217ad348"
     },
     {
       "path": "tests/test_onboarding.py",
@@ -618,7 +618,7 @@
     },
     {
       "path": "tools/layout.py",
-      "sha256": "6e71fe74ed0d7bb5de8d3eeb54f13ef0cfa7517856c0aa7053a13fbe917e009f"
+      "sha256": "4d21e83a1dbf7fe16146a0c12415a9a82f14a4fe8e6a8851efe78fc0d27b1905"
     },
     {
       "path": "tools/onboarding.py",

@@ -35,6 +35,30 @@ pyproject.toml / uv.lock / release-lock.json / assets-manifest.json
 
 Use Python 3.12, `unittest`, standard-library JSON/hash/path/Decimal/process utilities, and the locked upstream YAML parser at the YAML boundary. Resolve upstream `specify-cli` from peeled commit `f1a548a39dba4e5e8600de1d2e0d3ff0c468d2a9` (1.0.13). Generate `uv.lock`, record Python/uv/runtime observations and dependency artifact hashes, then use `uv sync --frozen`; no upstream lock was supplied. The project CLI entry point is `ph34r-spec`; it is a deterministic artifact utility, never a worker runner or scheduler.
 
+## Implementation targets and direct path
+
+**Component and consumers.** The distribution is a set of installable components plus a small adoption toolset. The components are the preset `ph34r-lifecycle`, the extension `ph34r-contracts` (including `gate.py` and the other Python modules listed above), the bundle `ph34r-standard`, the catalogs, schemas, release tools and fixtures. The toolset is the brownfield and adoption support in `tools/` and `kit/`. Their real consumers are repositories that install the bundle or the pinned adoption kit, the existing execution owner that schedules the projected tasks, and the CI guards that repeat the deterministic checks. The specification owns all observable behavior; this section owns only technical choices.
+
+**Current and target implementation.** The adoption toolset is implemented and pinned by revision: `tools/onboarding.py`, `tools/gaps.py` and `tools/layout.py` (the `specified-onboarding`, `specified-gaps` and `specified-check-layout` entry points) and the templates, agent-instructions fragment, workflow and checklist in `kit/` implement FR-024 through FR-026. None of the components listed in the layout above is implemented yet (`implementation_status: not-started`), so the remaining requirements have no implementation. The other Python in `tools/` is the foundation validator and the review generators, owned by the foundation plan. The implementation decision is Python 3.12 with `unittest`, the standard library and the locked upstream YAML parser at its boundary, running inside the upstream Spec Kit v1.0.13 preset and extension machinery. There is no candidate port: a different language or runtime would be a plan revision against the same specification and test contract.
+
+**Reuse.** Upstream `specify-cli` (peeled commit `f1a548a3`, version 1.0.13) for presets, extensions, bundles, catalogs and active-integration materialization; the existing native-contract and Kanban version 1 formats; the foundation validators for hashing and path confinement. All are pinned through the lock described under Authoritative package and revision gates.
+
+**Direct path and state.** Each deterministic verb reads accepted artifacts and the lock, validates them, and emits a result or a staged change; none launches a model. Persistent state is limited to the artifact state sidecar, receipts, the cache and the upgrade journal described below, and none of it records task scheduling.
+
+**Layer dispositions.**
+
+| Layer | Disposition | Duty |
+| --- | --- | --- |
+| Adoption toolset (`tools/`, `kit/`) | Retain | Offline checks and templates a consumer installs from a pinned revision; no network, no model. |
+| Preset, extension, bundle and catalogs | Retain | Packaging units the upstream CLI installs and verifies. |
+| `gate.py` and the other extension modules | Retain | Separate deterministic scopes with independent fixtures; no plugin framework. |
+| Upstream workflow components | Preserve as an external boundary | The distribution replaces commands and templates, never forks upstream. |
+| A task scheduler or generic agent runner | Remove | The existing execution owner schedules; this tool only projects and verifies. |
+
+**Objective and preserved acceptance.** The objective is correct, deterministic gates, projection and installation. Every test case in the distribution test contract remains the acceptance bar, and a simplification that drops a validation duty is not acceptable.
+
+**Unresolved decisions and local discretion.** Archive URLs and digests stay unset until approved archives exist at the confirmed destination. Implementation tasks may choose private function boundaries and internal names within the declared module scopes and the stable exit and error classes in the distribution contract.
+
 ## Component boundaries
 
 Preset `ph34r-lifecycle@1.0.0`: replace spec/plan/tasks templates and all affected commands, add tests-template, and supply both task-setup wrappers with fresh accepted-tests prerequisites. Declare distinct script names `ph34r-setup-tasks-sh` and `ph34r-setup-tasks-ps` with explicit shell-specific file paths: upstream rejects duplicate `(name,type)` pairs and its generic script fallback favors `.sh`. The replacement tasks command explicitly selects wrappers in frontmatter `scripts.sh` and `scripts.ps`, using installed `.specify/presets/ph34r-lifecycle/scripts/...` paths so PowerShell never silently receives the Bash wrapper. Each wrapper invokes the extension's gate and then the pinned core prerequisites without recursion. Command replacements cover specify, plan, tasks, analyze, implement, legacy taskstoissues, and bundled `speckit.github.taskstoissues` if present. Replace strategy eliminates conflicting MVP/tests-optional text. Avoid broad constitution replacement. Plan points to the namespaced tests command before tasks; implement requires a validated contract. Generated commands reference installed extension/preset script paths, as resolved and verified through upstream registration, rather than source-tree paths.
@@ -104,3 +128,8 @@ Canonical living source lives in spec/, while plan/tests/tasks and generated ada
 
 
 Execution-capability-v1 replaces the earlier blanket instrumentation gate. Ordinary tasks use fixed selected-model admission evidence, requested/advisory budgets and best-effort parent stop conditions; nullable unexposed effective settings/usage do not block code work. Explicit hard protection/correctness requirements remain fail-closed, and measurement-qualified verdicts require actual frozen measured fields. Scoped behavioral regeneration and exact cost/settings comparison are distinct claims; unknown costs stay unknown.
+
+
+## Public interface
+
+Code outside the distribution relies on the following, and nothing else: the `ph34r-spec` verbs and their exit and error classes in the [distribution contract](../../spec/contracts/distribution.md); the installed component identities and versions (`ph34r-lifecycle@1.0.0`, `ph34r-contracts@1.0.0`, `ph34r-standard@1.0.0`) and the catalogs that resolve them; the artifact, task, receipt, installation, rate-card, usage, issue-binding and regeneration schemas; the `x_distribution` extension of the native execution contract; and the stable qualified task identities and issue markers; and the adoption toolset's `specified-onboarding`, `specified-gaps` and `specified-check-layout` entry points, their exit codes and the formats of the records they read (`onboarding.json`, `evidence.json`, the feature test contract). Module names, private functions and the preset's internal wrapper layout are not interface.

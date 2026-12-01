@@ -39,6 +39,8 @@ jobs:
         run: python tools/validate_foundation.py
       - name: Validate current specification metadata and independent coverage
         run: python -m tools.spec_validation
+      - name: Check the repository's own plans and test contracts against the layout it ships
+        run: python -m tools.layout
       - name: Verify the task review against structured authoring records
         run: python -m tools.task_review --check
       - name: Run independent malformed-input tests

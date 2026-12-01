@@ -18,6 +18,7 @@ if TYPE_CHECKING or __package__:
     from .bundle_common import ValidationError, confined_file, read_json, require
     from .spec_validation import (
         MANIFEST_PATH,
+        _case_traces,
         feature_requirements,
         frontmatter,
         sections,
@@ -29,6 +30,7 @@ else:
     from bundle_common import ValidationError, confined_file, read_json, require
     from spec_validation import (
         MANIFEST_PATH,
+        _case_traces,
         feature_requirements,
         frontmatter,
         sections,
@@ -40,6 +42,9 @@ else:
 TARGETS_HEADING = "Implementation targets and direct path"
 INTERFACE_HEADING = "Public interface"
 CASE_TABLE_HEADERS = ("Case", "Requirements")
+# The kit's own two historical contracts predate the consumer shape: the distribution contract's second column is
+# "Level / env; traces" and the directory contract is keyed by "ID". Both are read with the kit's own trace parser.
+KIT_CASE_TABLE_HEADERS = (("ID", "Requirements"), ("Case", "Level / env; traces"))
 REQUIREMENT_TOKEN = re.compile(r"(?:[A-Z]+-)?(?:FR|SC)-\d{3}")
 
 
@@ -74,13 +79,18 @@ def _test_contract(root: Path, feature: str, requirements: set[str]) -> dict[str
     require(path.is_file(), "LAYOUT_TESTS_MISSING", relative)
     text = path.read_text(encoding="utf-8")
     body = frontmatter(text)[1] if text.startswith("---") else text
-    contracts = [table for table in tables(body) if tuple(table.headers[:2]) == CASE_TABLE_HEADERS]
+    accepted = (CASE_TABLE_HEADERS, *KIT_CASE_TABLE_HEADERS)
+    contracts = [table for table in tables(body) if tuple(table.headers[:2]) in accepted]
     require(len(contracts) == 1, "LAYOUT_TESTS_TABLE", f"{relative} needs one table starting with | Case | Requirements |")
+    kit_shape = tuple(contracts[0].headers[:2]) in KIT_CASE_TABLE_HEADERS
     cases: dict[str, set[str]] = {}
     for row in contracts[0].rows:
         name = row[0].strip()
         require(bool(name) and name not in cases, "LAYOUT_TESTS_TABLE", f"{relative}: empty or duplicate case {name!r}")
-        traced = set(REQUIREMENT_TOKEN.findall(row[1]))
+        if kit_shape:
+            traced = _case_traces(row, contracts[0].headers[0] == "Case")[0]
+        else:
+            traced = set(REQUIREMENT_TOKEN.findall(row[1]))
         require(bool(traced), "LAYOUT_TEST_ORPHAN", f"{relative}: case {name} traces no requirement")
         unknown = sorted(traced - requirements)
         require(not unknown, "LAYOUT_TEST_REFERENCE", f"{relative}: case {name} traces unknown requirements {unknown}")

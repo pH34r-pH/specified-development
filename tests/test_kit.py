@@ -124,5 +124,45 @@ class AdoptionKitTests(unittest.TestCase):
                     self.assertTrue((document.parent / target).exists())
 
 
+class OwnLayoutTests(unittest.TestCase):
+    """The kit's own two feature plans and test contracts satisfy the layout check it ships."""
+
+    def copy(self) -> Path:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        shutil.copytree(ROOT / "spec", root / "spec")
+        for feature in ("distribution", "directory-specs"):
+            shutil.copytree(ROOT / "build" / feature, root / "build" / feature,
+                            ignore=shutil.ignore_patterns("accepted"))
+        return root
+
+    def test_every_feature_is_traced_and_fully_covered(self) -> None:
+        features = check_layout(ROOT)["features"]
+        self.assertEqual({name: (record["cases"], record["untested"]) for name, record in features.items()},
+                         {"distribution": (34, []), "directory-specs": (24, [])})
+
+    def test_both_historical_table_shapes_report_a_dropped_trace_and_reject_an_unknown_one(self) -> None:
+        root = self.copy()
+        path = root / "build/directory-specs/tests.md"
+        data = path.read_bytes()
+        for old, new in ((b"| DIR-001 | DS-FR-001/002/003 |", b"| DIR-001 | DS-FR-001/003 |"),
+                         (b"| DIR-002 | DS-FR-002 |", b"| DIR-002 | DS-FR-001 |")):
+            self.assertEqual(data.count(old), 1)
+            data = data.replace(old, new)
+        path.write_bytes(data)
+        self.assertEqual(check_layout(root)["features"]["directory-specs"]["untested"], ["directory-specs#DS-FR-002"])
+        path.write_bytes(data.replace(b"| DIR-002 | DS-FR-001 |", b"| DIR-002 | DS-FR-099 |"))
+        with self.assertRaisesRegex(ValidationError, "LAYOUT_TEST_REFERENCE"):
+            check_layout(root)
+        root = self.copy()
+        path = root / "build/distribution/tests.md"
+        data = path.read_bytes()
+        self.assertEqual(data.count(b"FR-001/002"), 1)
+        path.write_bytes(data.replace(b"FR-001/002", b"FR-001/099"))
+        with self.assertRaisesRegex(ValidationError, "LAYOUT_TEST_REFERENCE"):
+            check_layout(root)
+
+
 if __name__ == "__main__":
     unittest.main()

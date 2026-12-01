@@ -65,3 +65,8 @@ Changes promote from a stage with managed inventory, before-hash comparison and 
 Static documentation uses source directly. Wiki export is optional, one-way and dry by default; page/link/anchor/asset maps are deterministic and collision-tested against pinned renderers. Drift or missing wiki access blocks apply. Content parity is source-token/asset evidence plus renderer behavior, not a prose rewrite. No publication occurs in implementation tests.
 
 The ordered native leaf graph separates independent test authorship, implementations, integration qualification, recovery and review. Each leaf has one issue identity and one fixed model binding; the task metadata is the complete semantic decomposition. Mechanical checks use scripts; no decomposition model or routing service is needed. Baseline installation/gate/projection behavior is a frozen external input requirement, not a copied second DAG. Both features require qualification before consumer rollout.
+
+
+## Public interface
+
+Code outside the directory feature relies on the following, and nothing else: the layout and manifest contract in [documents](../../spec/contracts/documents.md); the read-only compiled `build/<feature>/spec.md` adapter, its source map and the lock with its stable diagnostic codes; the freshness and retention entry points the replacement commands and CI call; and the optional static-site and wiki views. The six document modules, their function boundaries and internal error wording are not interface.
