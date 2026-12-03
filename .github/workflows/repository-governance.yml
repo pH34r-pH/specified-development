@@ -19,4 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate the shared governance profile
-        uses: pH34r-pH/long-haul/.github/actions/repository-governance@660d0258da03950682a37a23d39a2a2b910372c1
+        uses: pH34r-pH/long-haul/.github/actions/repository-governance@e85e3ba1eddad98090e026ad37f16276dac11719
