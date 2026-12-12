@@ -1,5 +1,7 @@
 # Specified Development adoption kit
 
+[Try the architecture and first-use guide](architecture-guide.md) to run a complete example and interpret the results before copying any files.
+
 This kit lets an existing or new repository adopt the Specified Development paradigm now, before the packaged Spec Kit preset, extension and bundle exist. It contains:
 
 | Path | Purpose |
