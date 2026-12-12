@@ -38,7 +38,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "8c2d8fe4c0760982d52353916f5af0c30b3a32126fe7b258ab1262619f7f97dd"
+      "sha256": "a488a31dc9973116aab1086e77484f40cd25227f389c62bde524a88880341a97"
     },
     {
       "path": "REVIEW.md",
@@ -290,7 +290,11 @@
     },
     {
       "path": "kit/README.md",
-      "sha256": "128b58645bdf84a3159b637ce3fd1ff2fa7f5adbbbc74d50ebcc87413f6f5561"
+      "sha256": "5af0864004e8fb0f9e527d88fb64615d3ca9013fb7ec68d5713ad9c4c280ae12"
+    },
+    {
+      "path": "kit/architecture-guide.md",
+      "sha256": "27074674a209ae9901831150dee1b4e5b6a7f9fe24f616f03cfff0fb363055f4"
     },
     {
       "path": "kit/ci/specified-development.yml",
