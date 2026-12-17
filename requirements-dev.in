@@ -4,7 +4,7 @@ mypy==2.4.1
 pip-audit==2.10.1
 ruff==0.17.6
 setuptools==84.2.1
-types-PyYAML==6.0.12.20261122
+types-PyYAML==6.0.12.20261206
 wheel==0.48.0
 zizmor==1.33.1
 PyYAML==6.0.4
