@@ -9,5 +9,5 @@ wheel==0.48.0
 zizmor==1.33.1
 PyYAML==6.0.4
 jsonschema==4.26.0
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
 types-jsonschema==4.26.0.20261006
