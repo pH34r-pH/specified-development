@@ -22,7 +22,7 @@
     },
     {
       "path": ".github/workflows/repository-governance.yml",
-      "sha256": "b39296ad5d7ab0f9f435bacd48884a6410149c09ac607acf90d0c300931ecf52"
+      "sha256": "a231631533f487bfaa4457911e57213e71cbb4b867829da860f9abf90f188228"
     },
     {
       "path": ".gitignore",
@@ -338,11 +338,11 @@
     },
     {
       "path": "requirements-dev.in",
-      "sha256": "041d410f5335f3edead8f61fc6ebb51abaec6084a8c3cf0ea7a0d9857f69b9df"
+      "sha256": "e11392b53f30b71708b784c34b89a7f06f1a992b8b5224b7189c39382658fde8"
     },
     {
       "path": "requirements-dev.txt",
-      "sha256": "7d424266c61b241ec052d55e48f18db664e1600b3d0cfbaf120cfa38d6626834"
+      "sha256": "0bf8b6b91a921e1574ee55497e3abdbd24d4bc5e264e70379132dc380e6c1cb7"
     },
     {
       "path": "schemas/spec-frontmatter-legacy.schema.json",
