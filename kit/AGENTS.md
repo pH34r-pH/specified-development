@@ -14,7 +14,7 @@ This repository follows the Specified Development paradigm. Apply these rules to
 1. Edit the spec first. Describe the new or changed behavior in present tense, as if it already exists. Add or update requirement IDs in the feature's requirement tables.
 2. Have the spec change reviewed and accepted before implementing it.
 3. Treat the change as a gap. Update only the plan sections, test cases and tasks that trace the changed requirements; leave unaffected ones untouched.
-4. Write or update independent test cases from the spec, then implement until they pass.
+4. Trace changed requirements through the plan, tasks and independent cases. Walk a boundary input through each affected producer and consumer. Resolve ambiguous outcomes with the owner. Write independent checks from the accepted behavior before implementation.
 5. Run `specified-check-layout` and, when evidence is available, `specified-gaps`.
 
 If implementation reveals a technical limitation, repair the plan. If it reveals a missing or wrong product decision, stop and repair the spec first. Neither lowers the acceptance bar. A pure language or runtime change revises the plan, never the spec.

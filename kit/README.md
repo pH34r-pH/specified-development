@@ -51,6 +51,8 @@ specified-check-layout --root .
 
 Add `AGENTS.md` (or include it from `CLAUDE.md`) and copy `ci/specified-development.yml` into `.github/workflows/`, replacing its `REVIEWED_COMMIT` placeholder with the same pinned commit.
 
+[Review a design before delegation](design-review.md) for a worked example of deriving implementation steps, independent cases and repair boundaries.
+
 ## Commands
 
 | Command | Purpose |

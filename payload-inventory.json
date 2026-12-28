@@ -282,7 +282,7 @@
     },
     {
       "path": "kit/AGENTS.md",
-      "sha256": "8246cb4d2eb67585d0084776615f713eadd23f66505911d146ac62b7e23fea45"
+      "sha256": "e6fdb5213dde35dace988f9e5ac4f49096d2c411282e9fa77d9b55f1391af36e"
     },
     {
       "path": "kit/ONBOARDING.md",
@@ -290,7 +290,7 @@
     },
     {
       "path": "kit/README.md",
-      "sha256": "5af0864004e8fb0f9e527d88fb64615d3ca9013fb7ec68d5713ad9c4c280ae12"
+      "sha256": "37b29a777cd227e293e6af9c760e2403ebb7a35eff609b1574cf92e588e2aef3"
     },
     {
       "path": "kit/architecture-guide.md",
@@ -301,12 +301,16 @@
       "sha256": "4fd002dd575cdda4fe60887833bda59b1c78e8b0fc4bb2890695cf168fbb8a96"
     },
     {
+      "path": "kit/design-review.md",
+      "sha256": "676ee503e75708248686823e4f2f706d0d2695b548d1556246a65a5e9e684677"
+    },
+    {
       "path": "kit/templates/build/FEATURE_ID/plan.md",
-      "sha256": "c99c7d84163b0970ae67206deeb5f684852f93d132c310446b96000449b7537e"
+      "sha256": "ee12c79e36bae900ef1654cc8ab77a29602690fc6adc902d027a2ab3d4fafb65"
     },
     {
       "path": "kit/templates/build/FEATURE_ID/tests.md",
-      "sha256": "cb7413b90682e9cfd7d4c389f67f5bee70946331be8b636cd43a77b60dca49f3"
+      "sha256": "cdfabd8a99084602efda23fae3b2772a7ae58d2cfbb0e1bdf3033e5475db1a6d"
     },
     {
       "path": "kit/templates/evidence.json",
@@ -318,7 +322,7 @@
     },
     {
       "path": "kit/templates/spec/features/FEATURE_ID/index.md",
-      "sha256": "f6f09853b1664dead1ceba53ed45c1643db29d35c3ea0e17173e6f9079c41769"
+      "sha256": "6602ec10fe360f4e7885b3d66081fc00a26db45606c7e904e9c2900ac9c43966"
     },
     {
       "path": "kit/templates/spec/index.md",

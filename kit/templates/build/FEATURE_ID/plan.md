@@ -34,6 +34,10 @@ List every name, signature, attribute, constant and message format that code out
 
 - `module.Name(argument: type) -> type`: what callers rely on.
 
+## Design review for changed tasks
+
+For each affected task, reference its requirement and case IDs, editable target and direct producers. Give the exact input and output shapes. Record the state to keep, ordered operations, which updates are unconditional and what remains true after each step. Walk a boundary input by hand and check the next consumer can use the result. Name unresolved product decisions for review before delegation.
+
 ## Prior-art decisions
 
 Record material choices of standards, algorithms, data structures or libraries: the requirement and constraints, a simple baseline, alternatives, why each is adopted or rejected, and the exact source and version consulted. Trivial choices need no record.

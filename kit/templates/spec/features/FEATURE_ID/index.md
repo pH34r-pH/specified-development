@@ -37,6 +37,10 @@ Describe what this feature does for its users, in present tense, as if every acc
 | --- | --- |
 | SC-001 | Every independent case in the feature's test contract passes. |
 
+## Decisions at the boundary
+
+For each outcome that could be read two ways, give an input, initial state and exact observable result. Resolve ordering, ties, empty input and effects on existing state where relevant. Link each decision to its requirement ID.
+
 ## Boundaries
 
 List what this feature explicitly does not do, and the neighboring areas that remain unspecified.
